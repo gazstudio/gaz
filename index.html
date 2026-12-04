@@ -13,7 +13,7 @@
     <!-- Besley (Google Fonts) — usada em todos os textos verde-lima -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
     <style>
       /* Peso thin (100) garantido para a família principal: o pacote
          "Neue Grotesk Display Pro" da CDNFonts não declara o peso 100,
@@ -147,12 +147,7 @@
         letter-spacing: 0;
         color: var(--lime);
       }
-      .eyebrow::before {
-        content: "";
-        width: 5px; height: 5px;
-        background: var(--lime);
-        flex: none;
-      }
+
       .hero-side {
         margin: 0;
         font-size: 13px;
@@ -206,6 +201,35 @@
         font-weight: 700;
         letter-spacing: 0;
         color: var(--lime);
+      }
+      /* Animação de "seleção" automática em "um campo de possibilidades"
+         e em "toda interação é um começo" (eyebrow da hero): uma cópia
+         preta do texto sobre fundo verde é revelada da esquerda para a
+         direita (clip-path), como se alguém estivesse selecionando a
+         frase. Começa ~3s após o carregamento, acontece uma vez e o
+         estado final (preto sobre verde) permanece. */
+      .select-wrap {
+        position: relative;
+        display: inline-block;
+        white-space: nowrap;
+        padding: 4px 8px 5px;
+        margin: -4px -8px -5px -8px;
+      }
+      .select-base { color: var(--lime); }
+      .select-overlay {
+        position: absolute;
+        inset: 0;
+        padding: 4px 8px 5px;
+        background: var(--lime);
+        color: #0a0a09;
+        white-space: nowrap;
+        clip-path: inset(0 100% 0 0);
+        animation: select-sweep 1.3s cubic-bezier(0.45, 0, 0.2, 1) 3s forwards;
+        will-change: clip-path;
+      }
+      @keyframes select-sweep {
+        from { clip-path: inset(0 100% 0 0); }
+        to { clip-path: inset(0 0 0 0); }
       }
       .foot-note { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.7; color: var(--ink-dim); }
       .foot-note.right { text-align: right; }
@@ -340,7 +364,33 @@
         font-family: "Besley", Georgia, "Times New Roman", serif;
         font-style: italic;
       }
-      .contact-links .arrow { color: var(--lime); font-size: 0.7em; margin-left: 10px; }
+      .contact-links .arrow { color: var(--lime); font-size: 0.7em; margin-left: 10px; display: inline-flex; align-items: center; }
+      /* Ícones de contato em SVG de traço desenhados no próprio site
+         (sem emoji): aparecem iguais no iPhone, no Android e no
+         desktop, em verde-lima como os demais elementos do site */
+      .contact-links .c-icon {
+        display: inline-flex;
+        align-items: center;
+        margin-right: 12px;
+        color: var(--lime);
+        vertical-align: -0.05em;
+      }
+      .contact-links .c-icon svg {
+        width: 0.92em; height: 0.92em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .contact-links .arrow svg {
+        width: 1em; height: 1em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
 
       footer.site-foot {
         background: var(--panel);
@@ -360,19 +410,19 @@
       footer.site-foot .brand { color: var(--ink); font-weight: 700; letter-spacing: -0.045em; font-size: 16px; }
       footer.site-foot .brand .lime { color: var(--lime); }
 
-      /* Textos pequenos (secundários e de detalhe, menores que o menu):
-         peso normal (400), igual ao restante do site, com um leve
-         espaçamento entre letras. O thin (100) fica só no "gaz" da logo
-         do header e no "gaz" do "gazstudio" da hero. */
+      /* Subtítulos pequenos (rótulos e detalhes): bold (700) para
+         leitura fácil. O thin (100) fica só no "gaz" da logo do header
+         e no "gaz" do "gazstudio" da hero. Descrições e títulos não
+         mudam. */
       .sec-label,
       .sec-index,
-      .about-facts li,
       .svc-num,
       .svc-tags,
       .step .n,
       .contact-links .k {
-        font-weight: 400;
+        font-weight: 700;
       }
+      .about-facts li span:first-child { font-weight: 700; }
       .head-cols p,
       .hero-side,
       .foot-note,
@@ -380,6 +430,62 @@
       footer.site-foot p {
         letter-spacing: 0.05em;
       }
+
+      /* ---------- HEADER FIXO ----------
+         Fica fixo no topo, mas só aparece depois de 200px de scroll
+         (desktop e mobile), com transição suave de entrada e saída. */
+      .fixed-head {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 60;
+        background: var(--panel);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid var(--line);
+        transform: translateY(-110%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.45s ease, opacity 0.45s ease;
+      }
+      .fixed-head.show {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .fixed-bar {
+        display: flex;
+        align-items: center;
+        gap: clamp(24px, 5vw, 72px);
+        padding: 14px var(--pad);
+      }
+      .fixed-bar .wordmark { font-size: 1.35rem; }
+      .fixed-bar .head-nav { padding-top: 0; }
+
+      /* ---------- MENU BURGER (só no mobile) ----------
+         Linhas simples em verde-lima; abre o menu em dropdown com o
+         mesmo estilo dos links atuais do header. */
+      .burger {
+        display: none;
+        margin-left: auto;
+        background: none;
+        border: 0;
+        padding: 10px 4px;
+        cursor: pointer;
+      }
+      .burger span {
+        display: block;
+        width: 26px;
+        height: 2px;
+        background: var(--lime);
+        margin: 6px 0;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+      .burger span:first-child { margin-top: 0; }
+      .burger span:last-child { margin-bottom: 0; }
+      .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+      .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+      .mobile-menu { display: none; }
 
       a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
 
@@ -399,15 +505,72 @@
         .contact-links .v { text-align: left; }
         .contact-links a { flex-direction: column; gap: 6px; }
       }
+      /* Mobile: some o menu em linha e as frases do cabeçalho da hero;
+         entra o burger verde com o menu em dropdown */
+      @media (max-width: 560px) {
+        .head-cols { display: none; }
+        .site-head .head-nav { display: none; }
+        .fixed-bar .head-nav { display: none; }
+        .burger { display: block; }
+        .mobile-menu { display: none; }
+        .mobile-menu.open { display: block; animation: menu-drop 0.35s ease; }
+        @keyframes menu-drop {
+          from { opacity: 0; transform: translateY(-6px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .mobile-menu a {
+          display: block;
+          padding: 15px 0;
+          text-decoration: none;
+          text-transform: uppercase;
+          letter-spacing: 0.12em;
+          font-size: 11px;
+          font-weight: 600;
+          color: var(--ink-dim);
+          border-bottom: 1px solid var(--line);
+        }
+        .mobile-menu a:hover, .mobile-menu a:focus-visible {
+          color: var(--lime);
+          font-family: "Besley", Georgia, "Times New Roman", serif;
+          font-style: italic;
+        }
+        .fixed-head .mobile-menu { padding: 0 var(--pad) 10px; }
+      }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         /* Sem animação: as letras já aparecem no lugar final */
         .hero-letter { opacity: 1; animation: none; }
+        /* Sem animação: a frase já aparece no estado final selecionado */
+        .select-overlay { animation: none; clip-path: inset(0 0 0 0); }
+        .fixed-head, .mobile-menu, .burger span { transition: none; }
+        .mobile-menu.open { animation: none; }
       }
     </style>
   </head>
   <body>
     <canvas id="field" role="img" aria-label="campo de pixels reativo interativo"></canvas>
+
+    <!-- HEADER FIXO: aparece só depois de 200px de scroll -->
+    <div class="fixed-head" id="fixedHead">
+      <div class="fixed-bar">
+        <a class="wordmark" href="#top" aria-label="gazstudio — início"><span class="gaz-thin">gaz</span><span class="lime">studio</span></a>
+        <nav class="head-nav" aria-label="seções do site">
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#processo">Processo</a>
+          <a href="#contato">Contato</a>
+        </nav>
+        <button class="burger" id="burgerFixed" type="button" aria-label="abrir ou fechar o menu" aria-expanded="false" aria-controls="menuFixed">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="mobile-menu" id="menuFixed" aria-label="menu móvel">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#processo">Processo</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
 
     <div class="page">
       <!-- HERO -->
@@ -424,11 +587,20 @@
             <a href="#processo">Processo</a>
             <a href="#contato">Contato</a>
           </nav>
+          <button class="burger" id="burgerHero" type="button" aria-label="abrir ou fechar o menu" aria-expanded="false" aria-controls="menuHero">
+            <span></span><span></span><span></span>
+          </button>
         </header>
+        <nav class="mobile-menu" id="menuHero" aria-label="menu móvel">
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#processo">Processo</a>
+          <a href="#contato">Contato</a>
+        </nav>
         <hr class="rule" />
 
         <div class="hero-mid">
-          <p class="eyebrow">toda interação é um começo</p>
+          <p class="eyebrow"><span class="select-wrap"><span class="select-base">toda interação é um começo</span><span class="select-overlay" aria-hidden="true">toda interação é um começo</span></span></p>
           <p class="hero-side">experiências digitais com pulso.<br />feitas para mover pessoas, não só pixels.</p>
         </div>
 
@@ -439,7 +611,7 @@
         <div class="hero-foot">
           <hr class="rule" style="margin-top:0" />
           <div class="cols">
-            <p class="foot-label">um campo de possibilidades</p>
+            <p class="foot-label"><span class="select-wrap"><span class="select-base">um campo de possibilidades</span><span class="select-overlay" aria-hidden="true">um campo de possibilidades</span></span></p>
             <p class="foot-note">clique em qualquer lugar. segure para carregar. solte para ondular.<br />mova o ponteiro e veja o campo reagir.</p>
             <p class="foot-note right">estúdio pequeno.<br />alcance amplo.</p>
           </div>
@@ -551,25 +723,25 @@
           <li>
             <a href="mailto:gaz.contato@gmail.com">
               <span class="k">E-mail</span>
-              <span class="v">gaz.contato@gmail.com<span class="arrow" aria-hidden="true">↗</span></span>
+              <span class="v"><span class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>gaz.contato@gmail.com<span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></span>
             </a>
           </li>
           <li>
             <a href="https://wa.me/5551989306246" target="_blank" rel="noopener">
               <span class="k">WhatsApp</span>
-              <span class="v">(55) 51 98930-6246<span class="arrow" aria-hidden="true">↗</span></span>
+              <span class="v"><span class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>(55) 51 98930-6246<span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></span>
             </a>
           </li>
           <li>
             <a href="tel:+5551989306246">
               <span class="k">Telefone</span>
-              <span class="v">+55 51 98930-6246<span class="arrow" aria-hidden="true">↗</span></span>
+              <span class="v"><span class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>+55 51 98930-6246<span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></span>
             </a>
           </li>
           <li>
             <a href="https://instagram.com/gazdesign.site" target="_blank" rel="noopener">
               <span class="k">Instagram</span>
-              <span class="v">@gazdesign.site<span class="arrow" aria-hidden="true">↗</span></span>
+              <span class="v"><span class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>@gazdesign.site<span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></span>
             </a>
           </li>
         </ul>
@@ -841,6 +1013,50 @@
 
         resize();
         start();
+      })();
+    </script>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* Header fixo: só aparece depois de 200px de scroll, com a
+           transição suave definida no CSS; volta a sumir ao retornar
+           para o topo (e fecha o dropdown dele, se estiver aberto). */
+        var fixedHead = document.getElementById("fixedHead");
+        var burgerFixed = document.getElementById("burgerFixed");
+        var menuFixed = document.getElementById("menuFixed");
+
+        function closeMenu(btn, menu) {
+          if (menu) menu.classList.remove("open");
+          if (btn) btn.setAttribute("aria-expanded", "false");
+        }
+
+        function onScroll() {
+          var show = window.scrollY >= 200;
+          fixedHead.classList.toggle("show", show);
+          if (!show) closeMenu(burgerFixed, menuFixed);
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        /* Burger (hero e header fixo): abre/fecha o dropdown e fecha
+           ao escolher um item do menu. */
+        function wireBurger(btn, menu) {
+          if (!btn || !menu) return;
+          btn.addEventListener("click", function () {
+            var open = menu.classList.toggle("open");
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+          var links = menu.querySelectorAll("a");
+          for (var i = 0; i < links.length; i++) {
+            links[i].addEventListener("click", function () {
+              closeMenu(btn, menu);
+            });
+          }
+        }
+        wireBurger(document.getElementById("burgerHero"), document.getElementById("menuHero"));
+        wireBurger(burgerFixed, menuFixed);
       })();
     </script>
   </body>
