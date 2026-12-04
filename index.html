@@ -182,7 +182,7 @@
       .foot-label {
         margin: 0;
         font-size: 11px;
-        font-weight: 600;
+        font-weight: 400;
         letter-spacing: 0.16em;
         text-transform: uppercase;
         color: var(--ink-dim);
@@ -218,16 +218,16 @@
       .sec-index { font-size: 11px; letter-spacing: 0.18em; color: var(--ink-dim); }
       h2 {
         margin: 0 0 16px;
-        font-weight: 500;
+        font-weight: 400;
         font-size: clamp(1.5rem, 3.4vw, 2.6rem);
         line-height: 1.06;
         letter-spacing: -0.03em;
         max-width: 22ch;
       }
       h2 .lime { color: var(--lime); }
-      /* Parágrafo de descrição do Sobre: um degrau mais grosso (semi-bold)
-         e mais espaçamento entre letras e linhas, para leitura melhor */
-      .lead { font-size: 13px; font-weight: 600; letter-spacing: 0.05em; line-height: 1.95; color: var(--ink); max-width: 58ch; margin: 0; }
+      /* Parágrafo de descrição do Sobre: peso normal (400), com mais
+         espaçamento entre letras e linhas, para leitura melhor */
+      .lead { font-size: 13px; font-weight: 400; letter-spacing: 0.05em; line-height: 1.95; color: var(--ink); max-width: 58ch; margin: 0; }
       .muted { color: var(--ink-dim); }
 
       .about-grid {
@@ -258,14 +258,14 @@
       .svc-num { font-size: 11px; letter-spacing: 0.16em; color: var(--lime); }
       .svc h3 {
         margin: 0;
-        font-weight: 500;
+        font-weight: 400;
         font-size: clamp(1.15rem, 2.2vw, 1.7rem);
         letter-spacing: -0.025em;
         line-height: 1.05;
       }
-      /* Descrições dos serviços: semi-bold, mais espaçamento entre
-         letras e linhas */
-      .svc p { margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.9; color: var(--ink-dim); max-width: 46ch; }
+      /* Descrições dos serviços: peso normal (400), mais espaçamento
+         entre letras e linhas */
+      .svc p { margin: 0; font-size: 12.5px; font-weight: 400; letter-spacing: 0.06em; line-height: 1.9; color: var(--ink-dim); max-width: 46ch; }
       .svc-tags { display: block; margin-top: 7px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); }
 
       /* Processo */
@@ -277,10 +277,10 @@
       }
       .step { border-top: 1px solid var(--line); padding-top: 16px; }
       .step .n { font-size: 11px; letter-spacing: 0.16em; color: var(--lime); }
-      .step h3 { margin: 10px 0 7px; font-weight: 500; font-size: 1.05rem; letter-spacing: -0.02em; }
-      /* Descrições das etapas: semi-bold, mais espaçamento entre
-         letras e linhas */
-      .step p { margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.9; color: var(--ink-dim); }
+      .step h3 { margin: 10px 0 7px; font-weight: 400; font-size: 1.05rem; letter-spacing: -0.02em; }
+      /* Descrições das etapas: peso normal (400), mais espaçamento
+         entre letras e linhas */
+      .step p { margin: 0; font-size: 12.5px; font-weight: 400; letter-spacing: 0.06em; line-height: 1.9; color: var(--ink-dim); }
 
       /* Contato */
       .contact-links { margin: clamp(28px, 5vh, 48px) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
@@ -295,7 +295,7 @@
       }
       .contact-links .k { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-dim); flex: none; }
       .contact-links .v {
-        font-weight: 500;
+        font-weight: 400;
         font-size: clamp(1.05rem, 2.8vw, 1.9rem);
         letter-spacing: -0.025em;
         line-height: 1.1;
@@ -321,14 +321,12 @@
         color: var(--ink-dim);
       }
       footer.site-foot p { margin: 0; line-height: 1.75; }
-      footer.site-foot .brand { color: var(--ink); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; }
+      footer.site-foot .brand { color: var(--ink); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; }
 
       /* Textos pequenos (secundários e de detalhe, menores que o menu):
-         um degrau de peso acima do regular e um leve espaçamento entre
-         letras, para melhorar a leitura. Não afeta a logo do header nem
-         o "gazstudio" da hero, que seguem com o "gaz" thin (100).
-         As descrições (.lead, .svc p, .step p) ficam fora daqui: elas
-         usam semi-bold (600) nas suas próprias regras. */
+         peso normal (400), igual ao restante do site, com um leve
+         espaçamento entre letras. O thin (100) fica só no "gaz" da logo
+         do header e no "gaz" do "gazstudio" da hero. */
       .head-cols p,
       .eyebrow,
       .hero-side,
@@ -341,7 +339,7 @@
       .step .n,
       .contact-links .k,
       footer.site-foot {
-        font-weight: 500;
+        font-weight: 400;
       }
       .head-cols p,
       .hero-side,
