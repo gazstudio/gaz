@@ -64,7 +64,9 @@
       .lime,
       .svc-num,
       .step .n,
-      .contact-links .arrow {
+      .contact-links .arrow,
+      .eyebrow,
+      .foot-label {
         font-family: "Besley", Georgia, "Times New Roman", serif;
         font-style: italic;
       }
@@ -99,7 +101,8 @@
       }
       .head-cols p {
         margin: 0;
-        font-size: 12px;
+        font-size: 13px;
+        font-weight: 700;
         line-height: 1.65;
         color: var(--ink-dim);
       }
@@ -116,6 +119,7 @@
         text-transform: uppercase;
         letter-spacing: 0.12em;
         font-size: 11px;
+        font-weight: 600;
         color: var(--ink-dim);
       }
       .head-nav a:hover, .head-nav a:focus-visible {
@@ -138,10 +142,10 @@
         align-items: center;
         gap: 8px;
         margin: 0;
-        font-size: 11px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--ink-dim);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0;
+        color: var(--lime);
       }
       .eyebrow::before {
         content: "";
@@ -151,7 +155,8 @@
       }
       .hero-side {
         margin: 0;
-        font-size: 12px;
+        font-size: 13px;
+        font-weight: 700;
         line-height: 1.7;
         text-align: right;
         color: var(--ink-dim);
@@ -170,6 +175,21 @@
       h1 .lime { color: var(--lime); }
       /* O "gaz" da logo e da headline em espessura thin (peso 100), sem bold */
       .gaz-thin { font-weight: 100; }
+      /* Animação de entrada do "gazstudio" da hero: cada letra desce de
+         cima para baixo, uma após a outra (cascata/stagger), começando
+         1s depois que a página carrega. O destino final é exatamente a
+         posição e o estilo de hoje. */
+      .hero-letter {
+        display: inline-block;
+        opacity: 0;
+        animation: letter-drop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: calc(1s + var(--i) * 0.09s);
+        will-change: transform, opacity;
+      }
+      @keyframes letter-drop {
+        from { opacity: 0; transform: translateY(-0.55em); }
+        to { opacity: 1; transform: translateY(0); }
+      }
       .hero-foot { margin-top: clamp(28px, 5vh, 56px); }
       .hero-foot .cols {
         display: flex;
@@ -181,13 +201,13 @@
       }
       .foot-label {
         margin: 0;
-        font-size: 11px;
-        font-weight: 400;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--ink-dim);
+        padding-top: 5px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0;
+        color: var(--lime);
       }
-      .foot-note { margin: 0; font-size: 12px; line-height: 1.7; color: var(--ink-dim); }
+      .foot-note { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.7; color: var(--ink-dim); }
       .foot-note.right { text-align: right; }
 
       /* ---------- SEÇÕES ---------- */
@@ -217,7 +237,7 @@
       .sec-label::before { content: ""; width: 5px; height: 5px; background: var(--lime); flex: none; }
       .sec-index { font-size: 11px; letter-spacing: 0.18em; color: var(--ink-dim); }
       h2 {
-        margin: 0 0 16px;
+        margin: 0 0 28px;
         font-weight: 400;
         font-size: clamp(1.5rem, 3.4vw, 2.6rem);
         line-height: 1.06;
@@ -225,9 +245,11 @@
         max-width: 22ch;
       }
       h2 .lime { color: var(--lime); }
-      /* Parágrafo de descrição do Sobre: peso normal (400), com mais
-         espaçamento entre letras e linhas, para leitura melhor */
+      /* Parágrafo de descrição do Sobre: com mais espaçamento entre
+         letras e linhas, para leitura melhor */
       .lead { font-size: 13px; font-weight: 400; letter-spacing: 0.05em; line-height: 1.95; color: var(--ink); max-width: 58ch; margin: 0; }
+      /* Descrições do Sobre em bold (700) para leitura mais fácil */
+      .about-grid .lead { font-weight: 700; }
       .muted { color: var(--ink-dim); }
 
       .about-grid {
@@ -250,23 +272,26 @@
       .svc {
         display: grid;
         grid-template-columns: 52px 1fr 1.2fr;
-        gap: clamp(16px, 3vw, 48px);
+        column-gap: clamp(16px, 3vw, 48px);
+        row-gap: 12px;
         align-items: baseline;
         padding: clamp(20px, 3vh, 30px) 0;
         border-bottom: 1px solid var(--line);
       }
       .svc-num { font-size: 11px; letter-spacing: 0.16em; color: var(--lime); }
       .svc h3 {
-        margin: 0;
+        margin: 0 0 10px;
         font-weight: 400;
         font-size: clamp(1.15rem, 2.2vw, 1.7rem);
         letter-spacing: -0.025em;
         line-height: 1.05;
       }
-      /* Descrições dos serviços: peso normal (400), mais espaçamento
-         entre letras e linhas */
-      .svc p { margin: 0; font-size: 12.5px; font-weight: 400; letter-spacing: 0.06em; line-height: 1.9; color: var(--ink-dim); max-width: 46ch; }
-      .svc-tags { display: block; margin-top: 7px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); }
+      /* Descrições dos serviços: bold (700), mais espaçamento
+         entre letras e linhas. A margem superior real (10px, somada à
+         margem inferior do título e ao row-gap da grade) separa a
+         descrição do título em todas as telas, desktop e mobile. */
+      .svc p { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.9; color: var(--ink-dim); max-width: 46ch; }
+      .svc-tags { display: block; margin-top: 14px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); }
 
       /* Processo */
       .steps {
@@ -277,10 +302,18 @@
       }
       .step { border-top: 1px solid var(--line); padding-top: 16px; }
       .step .n { font-size: 11px; letter-spacing: 0.16em; color: var(--lime); }
-      .step h3 { margin: 10px 0 7px; font-weight: 400; font-size: 1.05rem; letter-spacing: -0.02em; }
-      /* Descrições das etapas: peso normal (400), mais espaçamento
+      .step h3 { margin: 18px 0 14px; font-weight: 400; font-size: 1.05rem; letter-spacing: -0.02em; }
+      /* Descrições das etapas: bold (700), mais espaçamento
          entre letras e linhas */
-      .step p { margin: 0; font-size: 12.5px; font-weight: 400; letter-spacing: 0.06em; line-height: 1.9; color: var(--ink-dim); }
+      .step p { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.9; color: var(--ink-dim); }
+
+      /* Contato: mesmo fundo da hero — sem o painel plano, o campo de
+         pixels reativo do canvas fixo aparece atrás do conteúdo */
+      #contato {
+        background: transparent;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
 
       /* Contato */
       .contact-links { margin: clamp(28px, 5vh, 48px) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
@@ -317,28 +350,27 @@
         justify-content: space-between;
         gap: 18px;
         flex-wrap: wrap;
-        font-size: 11.5px;
+        font-size: 12.5px;
+        font-weight: 700;
         color: var(--ink-dim);
       }
       footer.site-foot p { margin: 0; line-height: 1.75; }
-      footer.site-foot .brand { color: var(--ink); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; }
+      /* Marca do rodapé igual ao logo principal: "gaz" thin em Neue
+         Grotesk e "studio" em Besley itálica verde, em 16px */
+      footer.site-foot .brand { color: var(--ink); font-weight: 700; letter-spacing: -0.045em; font-size: 16px; }
+      footer.site-foot .brand .lime { color: var(--lime); }
 
       /* Textos pequenos (secundários e de detalhe, menores que o menu):
          peso normal (400), igual ao restante do site, com um leve
          espaçamento entre letras. O thin (100) fica só no "gaz" da logo
          do header e no "gaz" do "gazstudio" da hero. */
-      .head-cols p,
-      .eyebrow,
-      .hero-side,
-      .foot-note,
       .sec-label,
       .sec-index,
       .about-facts li,
       .svc-num,
       .svc-tags,
       .step .n,
-      .contact-links .k,
-      footer.site-foot {
+      .contact-links .k {
         font-weight: 400;
       }
       .head-cols p,
@@ -369,6 +401,8 @@
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
+        /* Sem animação: as letras já aparecem no lugar final */
+        .hero-letter { opacity: 1; animation: none; }
       }
     </style>
   </head>
@@ -394,18 +428,18 @@
         <hr class="rule" />
 
         <div class="hero-mid">
-          <p class="eyebrow">Toda interação é um começo</p>
+          <p class="eyebrow">toda interação é um começo</p>
           <p class="hero-side">experiências digitais com pulso.<br />feitas para mover pessoas, não só pixels.</p>
         </div>
 
         <div class="hero-spacer"></div>
 
-        <h1 id="top"><span class="gaz-thin">gaz</span><span class="lime">studio</span></h1>
+        <h1 id="top" aria-label="gazstudio"><span aria-hidden="true"><span class="hero-letter gaz-thin" style="--i:0">g</span><span class="hero-letter gaz-thin" style="--i:1">a</span><span class="hero-letter gaz-thin" style="--i:2">z</span><span class="hero-letter lime" style="--i:3">s</span><span class="hero-letter lime" style="--i:4">t</span><span class="hero-letter lime" style="--i:5">u</span><span class="hero-letter lime" style="--i:6">d</span><span class="hero-letter lime" style="--i:7">i</span><span class="hero-letter lime" style="--i:8">o</span></span></h1>
 
         <div class="hero-foot">
           <hr class="rule" style="margin-top:0" />
           <div class="cols">
-            <p class="foot-label">Um campo de possibilidades</p>
+            <p class="foot-label">um campo de possibilidades</p>
             <p class="foot-note">clique em qualquer lugar. segure para carregar. solte para ondular.<br />mova o ponteiro e veja o campo reagir.</p>
             <p class="foot-note right">estúdio pequeno.<br />alcance amplo.</p>
           </div>
@@ -422,7 +456,7 @@
           <div>
             <h2>um estúdio pequeno, com <span class="lime">alcance grande.</span></h2>
             <p class="lead">a gazstudio é um estúdio independente de design e tecnologia. unimos identidade visual, sites e automação com inteligência artificial para tirar ideias do papel e transformar marcas em experiências digitais que as pessoas lembram.</p>
-            <p class="lead muted" style="margin-top:14px">trabalhamos de forma próxima e direta: sem camadas, sem burocracia. cada projeto é desenhado sob medida — do primeiro rascunho ao lançamento — combinando estética, estratégia e código.</p>
+            <p class="lead muted" style="margin-top:22px">trabalhamos de forma próxima e direta: sem camadas, sem burocracia. cada projeto é desenhado sob medida — do primeiro rascunho ao lançamento — combinando estética, estratégia e código.</p>
           </div>
           <ul class="about-facts">
             <li><span>Base</span><span>cachoeirinha, RS — brasil</span></li>
@@ -542,7 +576,7 @@
       </section>
 
       <footer class="site-foot">
-        <p><span class="brand">gazstudio</span><br />© 2026 gazstudio — cachoeirinha, RS, brasil</p>
+        <p><span class="brand"><span class="gaz-thin">gaz</span><span class="lime">studio</span></span><br />© 2026 gazstudio — cachoeirinha, RS, brasil</p>
         <p>estúdio pequeno. alcance amplo.<br />design × tecnologia</p>
       </footer>
     </div>
